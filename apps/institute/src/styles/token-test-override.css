@@ -1,0 +1,84 @@
+/**
+ * TOKEN BINDING VERIFICATION
+ *
+ * Import this file AFTER institute.css to simulate Sasha changing the DS.
+ * Every token-bound element should visibly change.
+ * Any element that does NOT change has a hardcoded bypass — fix it.
+ *
+ * Usage in main.tsx:
+ *   import './styles/institute.css';
+ *   import './styles/token-test-override.css';  // ← uncomment to test
+ *
+ * Then visually inspect every page. If something doesn't change, it's broken.
+ *
+ * After verification, REMOVE this import (or keep it commented out).
+ */
+
+:root {
+  /* ═══ COLOR OVERRIDES ═══ */
+  --color-accent:        #10B981;   /* green instead of orange */
+  --color-accent-hover:  #059669;
+  --color-accent-subtle: rgba(16, 185, 129, 0.08);
+  --color-primary:       #1E3A5F;   /* dark blue instead of near-black */
+  --color-bg:            #E8F0FE;   /* light blue instead of warm beige */
+  --color-surface:       #F8FAFF;   /* cool white instead of warm white */
+  --color-surface-raised:#FFFFFF;
+  --color-text-main:     #1E3A5F;   /* blue-black instead of warm black */
+  --color-text-secondary:#6B7280;   /* gray instead of warm gray */
+  --color-border:        rgba(30, 58, 95, 0.10);
+  --color-border-strong: rgba(30, 58, 95, 0.20);
+
+  /* Semantic colors */
+  --color-success:       #059669;
+  --color-success-subtle:#ECFDF5;
+  --color-warning:       #D97706;
+  --color-warning-subtle:#FFFBEB;
+  --color-danger:        #DC2626;
+  --color-danger-subtle: #FEF2F2;
+  --color-info:          #2563EB;
+  --color-info-subtle:   #EFF6FF;
+  --color-neutral:       #6B7280;
+  --color-neutral-subtle:#F3F4F6;
+
+  /* ═══ TYPOGRAPHY OVERRIDES ═══ */
+  --font1: "Courier New", Courier, monospace;  /* monospace instead of Inter */
+  --font2: Georgia, "Times New Roman", serif;   /* serif instead of heading font */
+
+  --type-display:   48px;   /* larger */
+  --type-heading-1: 32px;   /* different from default clamp */
+  --type-heading-2: 24px;
+  --type-heading-3: 20px;
+  --type-body-lg:   18px;
+  --type-body:      16px;
+  --type-body-sm:   14px;
+  --type-caption:   13px;
+  --type-micro:     12px;
+  --type-nano:      10px;
+
+  /* ═══ SPACING OVERRIDES ═══ */
+  --space-1:  6px;   /* wider than default 4px */
+  --space-2:  10px;  /* wider than default 8px */
+  --space-3:  14px;
+  --space-4:  18px;
+  --space-6:  28px;
+  --space-8:  36px;
+  --space-10: 44px;
+  --space-12: 52px;
+
+  /* ═══ RADIUS OVERRIDES ═══ */
+  --radius-sm:   6px;   /* more rounded */
+  --radius-md:   12px;
+  --radius-lg:   20px;
+  --radius-pill:  9999px;
+
+  /* ═══ SHADOW OVERRIDES ═══ */
+  --shadow-sm: 0 2px 4px rgba(30, 58, 95, 0.08);
+  --shadow-md: 0 6px 16px rgba(30, 58, 95, 0.10);
+  --shadow-lg: 0 12px 32px rgba(30, 58, 95, 0.14);
+  --shadow-focus: 0 0 0 3px rgba(16, 185, 129, 0.35); /* green focus ring */
+
+  /* ═══ ICON SIZE OVERRIDES ═══ */
+  --icon-sm: 14px;
+  --icon-md: 20px;
+  --icon-lg: 28px;
+}

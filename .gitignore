@@ -1,0 +1,20 @@
+node_modules/
+dist/
+.env
+.env.local
+*.log
+.DS_Store
+
+# IDE / tools
+.claude/
+.cursor/
+.codex/
+
+# remide/ has its own git repo
+remide/
+
+# temp / generated
+vasp-tracker-claude-*/
+ui-screenshots/
+diagram-screenshots/
+screenshot-*.mjs
