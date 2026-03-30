@@ -1,3 +1,4 @@
+import type { ChangeEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useState } from 'react';
 import { SearchBar } from '@remide/ui';
@@ -29,8 +30,8 @@ export default function TopHeader({ onMenuToggle }: TopHeaderProps) {
         <SearchBar
           placeholder="Search content, entities, jurisdictions…"
           value={query}
-          onChange={(e) => setQuery(e.currentTarget.value)}
-          onSearch={(q) => {
+          onChange={(e: ChangeEvent<HTMLInputElement>) => setQuery(e.currentTarget.value)}
+          onSearch={(q: string) => {
             if (q.trim()) navigate(`/search?q=${encodeURIComponent(q.trim())}`);
           }}
         />

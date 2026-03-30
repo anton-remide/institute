@@ -1,4 +1,197 @@
-/* Portal-specific overrides (minimal — most styling comes from @remide/ui) */
+/* Portal-specific overrides (minimal — most styling comes from @remide/ui)
+   Spacing uses Sasha's canonical numeric tokens:
+     --space-1 (4px), --space-2 (8px), --space-3 (12px), --space-4 (16px),
+     --space-6 (24px), --space-8 (32px), --space-12 (48px), --space-16 (64px)
+*/
+
+/* Mobile sidebar backdrop — hidden on desktop, visible only on mobile */
+.st-overlay {
+  display: none;
+}
+
+/* Article prose — long-form markdown from country reports & library */
+.portal-prose {
+  font-family: var(--font1);
+  font-size: var(--type-body-lg);
+  line-height: var(--leading-relaxed);
+  color: var(--color-text-main);
+  max-width: 42rem;
+}
+
+.portal-prose h1,
+.portal-prose h2,
+.portal-prose h3,
+.portal-prose h4 {
+  font-family: var(--font1);
+  text-transform: none;
+  line-height: var(--leading-snug);
+  letter-spacing: -0.02em;
+  color: var(--color-text-main);
+}
+
+.portal-prose h1 {
+  font-size: var(--type-heading-2);
+  font-weight: 700;
+  margin: 1.5em 0 0.5em;
+}
+
+.portal-prose h1:first-child {
+  margin-top: 0;
+}
+
+.portal-prose h2 {
+  font-size: var(--type-heading-3);
+  font-weight: 700;
+  margin: 1.75em 0 0.6em;
+  padding-bottom: 0.35em;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.portal-prose h3 {
+  font-size: var(--type-body-lg);
+  font-weight: 600;
+  margin: 1.5em 0 0.45em;
+}
+
+.portal-prose h4 {
+  font-size: var(--type-body);
+  font-weight: 600;
+  margin: 1.25em 0 0.35em;
+}
+
+.portal-prose p {
+  margin: 0 0 1em;
+}
+
+.portal-prose p:last-child {
+  margin-bottom: 0;
+}
+
+/* Global `ul { list-style: none }` in components.css removes bullets — restore for long-form */
+.portal-prose ul,
+.portal-prose ol {
+  margin: 0 0 1em;
+}
+
+.portal-prose ul {
+  list-style-type: disc;
+  list-style-position: outside;
+  padding-left: 1.5em;
+}
+
+.portal-prose ol {
+  list-style-type: decimal;
+  list-style-position: outside;
+  padding-left: 1.5em;
+}
+
+.portal-prose li {
+  display: list-item;
+  margin-bottom: 0.4em;
+  padding-left: 0.25em;
+}
+
+.portal-prose li::marker {
+  color: var(--color-accent);
+}
+
+/* Nested lists */
+.portal-prose ul ul,
+.portal-prose ol ol,
+.portal-prose ul ol,
+.portal-prose ol ul {
+  margin-top: 0.35em;
+  margin-bottom: 0.35em;
+}
+
+.portal-prose a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.portal-prose a:hover {
+  color: var(--color-accent-hover);
+}
+
+.portal-prose strong {
+  font-weight: 600;
+}
+
+.portal-prose code {
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 0.9em;
+  background: var(--color-neutral-subtle);
+  padding: 0.12em 0.35em;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+}
+
+.portal-prose pre {
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  overflow-x: auto;
+  margin: 1.15em 0;
+  font-size: var(--type-body-sm);
+  line-height: 1.5;
+}
+
+.portal-prose pre code {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: inherit;
+}
+
+.portal-prose blockquote {
+  margin: 1.15em 0;
+  padding: var(--space-3) var(--space-4);
+  border-left: 3px solid var(--color-accent);
+  background: var(--color-surface-raised);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--color-text-secondary);
+}
+
+.portal-prose hr {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  margin: 2em 0;
+}
+
+.portal-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.15em 0;
+  font-size: var(--type-body-sm);
+}
+
+.portal-prose th,
+.portal-prose td {
+  border: 1px solid var(--color-border);
+  padding: var(--space-2) var(--space-3);
+  text-align: left;
+  vertical-align: top;
+}
+
+.portal-prose th {
+  background: var(--color-surface-raised);
+  font-weight: 600;
+  font-size: var(--type-caption);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-secondary);
+}
+
+.portal-prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+  margin: 1em 0;
+}
+
+/* ── Shell layout ── */
 
 .portal-layout {
   display: flex;
@@ -22,7 +215,7 @@
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  padding: var(--space-md) 0;
+  padding: var(--space-4) 0;
   z-index: var(--z-sticky);
 }
 
@@ -42,16 +235,50 @@
   max-width: var(--content-max-width);
   width: 100%;
   margin: 0 auto;
-  padding: var(--space-lg) var(--space-xl);
+  padding: var(--space-6) var(--space-8);
 }
 
-/* TODO(@sasha): review portal-specific header for DS inclusion */
+/*
+ * RemiDe marketing app uses .st-page / .st-map-section with padding-top:
+ * var(--header-content-offset) (~128px) to clear the fixed .st-header.
+ * The institute portal already has a sticky top bar + breadcrumbs above <main>,
+ * so that offset stacks and creates a large empty band. Reset it here only.
+ */
+.portal-layout__content main .st-page,
+.portal-layout__content main .st-page.st-page-entities,
+.portal-layout__content main .st-page-wide {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding-top: 0;
+  padding-bottom: var(--space-12);
+}
+
+.portal-layout__content main .st-map-section {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding-top: 0;
+  padding-bottom: var(--space-12);
+}
+
+/* DataTable body inherits from shell; ensure row text is always readable on card surfaces */
+.portal-layout__content .st-table tbody td {
+  color: var(--color-text-main);
+}
+
+.portal-layout__content .st-table-toolbar-count {
+  color: var(--color-text-secondary);
+}
+
+/* ── Top header ── */
+
 .portal-header {
   display: flex;
   align-items: center;
-  gap: var(--space-md);
+  gap: var(--space-4);
   height: var(--header-height);
-  padding: 0 var(--space-lg);
+  padding: 0 var(--space-6);
   border-bottom: 1px solid var(--color-border);
   background: var(--color-surface);
   position: sticky;
@@ -82,7 +309,7 @@
   margin-left: auto;
   display: flex;
   align-items: center;
-  gap: var(--space-sm);
+  gap: var(--space-2);
 }
 
 .portal-header__menu-btn {
@@ -91,13 +318,14 @@
   border: none;
   cursor: pointer;
   color: var(--color-text-main);
-  padding: var(--space-xs);
+  padding: var(--space-1);
 }
 
-/* TODO(@sasha): review sidebar footer link for DS inclusion */
+/* ── Sidebar footer ── */
+
 .portal-sidebar__footer {
   margin-top: auto;
-  padding: var(--space-md) var(--space-lg);
+  padding: var(--space-4) var(--space-6);
   border-top: 1px solid var(--color-border);
 }
 
@@ -111,132 +339,17 @@
   color: var(--color-accent);
 }
 
-/* ── Homepage sections ── */
-
-.portal-home__featured {
-  margin-bottom: var(--space-2xl);
-}
-
-.portal-home__featured-link {
-  display: block;
-  text-decoration: none;
-  color: inherit;
-}
-
-.portal-home__featured-card {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  padding: var(--space-2xl);
-  transition: box-shadow 200ms ease, border-color 200ms ease;
-}
-
-.portal-home__featured-card:hover {
-  border-color: var(--color-accent);
-  box-shadow: var(--shadow-card-hover);
-}
-
-.portal-home__featured-badges {
-  display: flex;
-  gap: var(--space-xs);
-  margin-bottom: var(--space-md);
-}
-
-.portal-home__featured-title {
-  margin-bottom: var(--space-sm);
-}
-
-.portal-home__featured-excerpt {
-  color: var(--color-text-secondary);
-  margin-bottom: var(--space-md);
-}
-
-.portal-home__featured-meta {
-  display: flex;
-  gap: var(--space-xs);
-  font-size: var(--type-caption);
-  color: var(--color-text-secondary);
-}
-
-.portal-home__section {
-  margin-bottom: var(--space-2xl);
-}
-
-.portal-home__grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: var(--space-lg);
-  margin-top: var(--space-lg);
-}
-
-.portal-home__stats-row {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: var(--space-md);
-  margin-top: var(--space-lg);
-}
-
-.portal-home__more {
-  margin-top: var(--space-lg);
-  text-align: center;
-}
-
-.portal-home__library-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: var(--space-md);
-  margin-top: var(--space-lg);
-}
-
-.portal-home__library-card {
-  display: block;
-  text-decoration: none;
-  color: inherit;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  padding: var(--space-lg);
-  transition: border-color 200ms ease;
-}
-
-.portal-home__library-card:hover {
-  border-color: var(--color-accent);
-}
-
-.portal-home__library-org {
-  font-size: var(--type-caption);
-  color: var(--color-text-secondary);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-.portal-home__library-title {
-  font-size: var(--type-body-lg);
-  margin: var(--space-xs) 0;
-}
-
-.portal-home__library-note {
-  font-size: var(--type-body);
-  color: var(--color-text-secondary);
-}
-
-.portal-home__newsletter {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  padding: var(--space-2xl);
-  text-align: center;
-}
-
-.portal-home__newsletter-form {
-  display: flex;
-  gap: var(--space-sm);
-  max-width: 400px;
-  margin: var(--space-lg) auto 0;
-}
-
 /* ── Mobile ── */
+
 @media (max-width: 767px) {
+  .st-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: calc(var(--z-overlay) - 1);
+    background: rgba(0, 0, 0, 0.4);
+  }
+
   .portal-layout__sidebar {
     position: fixed;
     left: 0;
@@ -256,10 +369,282 @@
   }
 
   .portal-layout__content {
-    padding: var(--space-md);
+    padding: var(--space-4);
+  }
+}
+
+/* ── Country report — centered reading column, Doto title, doc nav, accordions (Notion-style depth) ── */
+
+.portal-layout__content main .portal-report-page {
+  max-width: min(52rem, 100%);
+  margin-inline: auto;
+  padding-inline: clamp(var(--space-4), 4vw, var(--space-10));
+  padding-bottom: var(--space-12);
+}
+
+.portal-report-page__doc-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  margin: 0 0 var(--space-8);
+  font-size: var(--type-caption);
+  line-height: 1.45;
+  color: var(--color-text-secondary);
+}
+
+.portal-report-page__doc-nav-link {
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.portal-report-page__doc-nav-link:hover {
+  color: var(--color-accent);
+}
+
+.portal-report-page__doc-nav-chevron {
+  flex-shrink: 0;
+  opacity: 0.4;
+  color: var(--color-text-secondary);
+}
+
+.portal-report-page__header {
+  margin-bottom: 0;
+}
+
+.portal-report-page__eyebrow-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.portal-report-page__eyebrow-label {
+  margin: 0;
+}
+
+.portal-report-page__eyebrow-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+/* Display title — Doto (Anton UI: impact for report headlines) */
+.portal-report-page__title {
+  font-family: var(--font2);
+  font-size: var(--type-heading-2);
+  font-weight: 700;
+  line-height: var(--leading-tight);
+  letter-spacing: -0.03em;
+  margin: 0;
+  color: var(--color-text-main);
+  text-transform: none;
+  max-width: 42rem;
+}
+
+.portal-report-page__title--standalone {
+  font-family: var(--font2);
+}
+
+.portal-report-page__summary {
+  margin: var(--space-4) 0 0;
+  font-size: var(--type-body-lg);
+  line-height: var(--leading-relaxed);
+  color: var(--color-text-secondary);
+  max-width: 42rem;
+}
+
+.portal-report-page__meta {
+  margin: var(--space-4) 0 0;
+  font-size: var(--type-caption);
+  color: var(--color-text-secondary);
+  max-width: 42rem;
+}
+
+.portal-report-page__meta-sep {
+  margin: 0 var(--space-2);
+  opacity: 0.55;
+}
+
+.portal-report-page__divider {
+  margin: var(--space-8) 0;
+}
+
+.portal-report-page__divider--loose {
+  margin: var(--space-10) 0;
+}
+
+.portal-report-page__accordion-stack {
+  margin-top: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.portal-report-page__accordion.st-accordion {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--color-surface);
+}
+
+/* Library accordion uses vertical-only trigger/body padding — add horizontal inset for long-form reading */
+.portal-report-page__accordion .st-accordion-item__trigger {
+  padding-left: var(--space-5);
+  padding-right: var(--space-5);
+}
+
+.portal-report-page__accordion .st-accordion-item__body {
+  padding-left: var(--space-5);
+  padding-right: var(--space-5);
+  padding-top: var(--space-2);
+  padding-bottom: var(--space-5);
+}
+
+.portal-report-page__accordion-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.5rem;
+  padding: 0 var(--space-1);
+  font-size: var(--type-caption);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  background: var(--color-surface-raised);
+  border-radius: var(--radius-sm);
+}
+
+.portal-report-page__bullet-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+}
+
+.portal-report-page__bullet-stack .st-bullet-item:first-child {
+  padding-top: 0;
+}
+
+.portal-report-page__bullet-stack .st-bullet-item:last-child {
+  padding-bottom: 0;
+}
+
+.st-accordion-item__body .portal-prose--report {
+  max-width: none;
+  margin-top: 0;
+}
+
+.st-accordion-item__body .portal-prose--report > :first-child {
+  margin-top: 0;
+}
+
+/* Inside accordions, H2s in markdown are redundant with panel title — tone down */
+.st-accordion-item__body .portal-prose--report h2 {
+  font-size: var(--type-body-lg);
+  font-weight: 600;
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: var(--space-2);
+  margin-top: var(--space-6);
+}
+
+.st-accordion-item__body .portal-prose--report h2:first-child {
+  margin-top: 0;
+}
+
+.portal-prose--report h3 {
+  font-size: var(--type-body);
+  font-weight: 600;
+}
+
+.portal-report-page__disc-list {
+  list-style-type: disc;
+  list-style-position: outside;
+  margin: 0;
+  padding-left: 1.5em;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.portal-report-page__disc-list li {
+  display: list-item;
+  padding-left: 0.25em;
+  line-height: var(--leading-relaxed);
+}
+
+.portal-report-page__disc-list li::marker {
+  color: var(--color-accent);
+}
+
+.portal-report-page__source-link {
+  font-size: var(--type-body);
+  color: var(--color-accent);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.portal-report-page__source-link:hover {
+  color: var(--color-accent-hover);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.portal-report-page__pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+  padding-top: 0;
+}
+
+.portal-report-page__pager-link {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  background: var(--color-surface);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.portal-report-page__pager-link:hover {
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.portal-report-page__pager-link--next {
+  text-align: right;
+  grid-column: 2;
+}
+
+.portal-report-page__pager-link--prev {
+  grid-column: 1;
+}
+
+.portal-report-page__pager-dir {
+  font-size: var(--type-caption);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-secondary);
+}
+
+.portal-report-page__pager-label {
+  font-size: var(--type-body);
+  font-weight: 600;
+  color: var(--color-text-main);
+}
+
+@media (max-width: 640px) {
+  .portal-report-page__pager {
+    grid-template-columns: 1fr;
   }
 
-  .portal-home__grid {
-    grid-template-columns: 1fr;
+  .portal-report-page__pager-link--next,
+  .portal-report-page__pager-link--prev {
+    grid-column: 1;
+    text-align: left;
   }
 }

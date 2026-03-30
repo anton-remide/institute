@@ -1,8 +1,6 @@
+import { Navigate } from 'react-router-dom';
+
+/** Map lives on the jurisdictions page (interactive map + table). */
 export default function MapPage() {
-  return (
-    <div className="st-page">
-      <h1>World Map</h1>
-      <p className="st-text st-text--secondary">Coming soon.</p>
-    </div>
-  );
+  return <Navigate to="/data/jurisdictions" replace />;
 }

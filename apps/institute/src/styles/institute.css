@@ -45,6 +45,7 @@
   --type-body-sm: 13px;
   --type-caption: 12px;
   --type-micro: 11px;
+  --type-nano: 10px;
 
   /* ── Spacing (4px grid, shared) ── */
   --space-0: 0;
@@ -107,6 +108,8 @@
   --text-muted: var(--color-text-secondary);
   --border: var(--color-border);
   --accent: var(--color-accent);
+  /* DataTable / st-table (from @remide/ui components.css) */
+  --bg-light: #fdfdfc;
 
   /* ── Layout (Institute-specific) ── */
   --content-max-width: 1200px;
@@ -2514,6 +2517,127 @@ a:hover { color: var(--color-accent-hover); }
   max-width: var(--article-column-width);
   margin-inline: auto;
 }
+
+.inst-report-detail--article {
+  max-width: min(52rem, 100%);
+  padding-inline: clamp(var(--space-4), 4vw, var(--space-10));
+  padding-bottom: var(--space-10);
+}
+
+.inst-report-detail__doc-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  margin: 0 0 var(--space-8);
+  font-size: var(--type-caption);
+  line-height: 1.45;
+  color: var(--color-text-secondary);
+}
+
+.inst-report-detail__doc-nav-link {
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.inst-report-detail__doc-nav-link:hover {
+  color: var(--color-accent);
+}
+
+.inst-report-detail__doc-nav-chevron {
+  flex-shrink: 0;
+  opacity: 0.45;
+  color: var(--color-text-secondary);
+}
+
+.inst-report-detail__eyebrow-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.inst-report-detail__eyebrow-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.inst-report-detail__meta-line {
+  margin: var(--space-4) 0 0;
+  font-size: var(--type-caption);
+  color: var(--color-text-secondary);
+  max-width: 42rem;
+}
+
+.inst-report-detail__meta-sep {
+  margin: 0 var(--space-2);
+  opacity: 0.55;
+}
+
+.inst-report-detail__rule {
+  height: 0;
+  margin: var(--space-8) 0;
+  border: none;
+  border-top: 1px solid var(--color-border);
+}
+
+.inst-report-detail__rule--loose {
+  margin: var(--space-10) 0;
+}
+
+.inst-report-detail__accordion-stack {
+  margin-top: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.inst-report-detail__accordion-stack .inst-accordion-group {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.inst-report-detail__accordion-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.5rem;
+  padding: 2px var(--space-2);
+  font-size: var(--type-caption);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  background: var(--color-neutral-subtle);
+  border-radius: var(--radius-sm);
+  margin-right: var(--space-1);
+}
+
+/* Tone down redundant H2 inside accordion body (panel title is the section name) */
+.inst-report-detail__accordion-body.inst-prose h2 {
+  font-size: var(--type-body-lg);
+  font-weight: 600;
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: var(--space-2);
+  margin-top: var(--space-6);
+}
+
+.inst-report-detail__accordion-body.inst-prose h2:first-child {
+  margin-top: 0;
+}
+
+/* Key highlights use .inst-article__callout-list (custom ::before bullets) — hide list markers from .inst-accordion__body li rules */
+.inst-report-detail__accordion-body .inst-article__callout-list {
+  list-style: none;
+}
+.inst-report-detail__accordion-body .inst-article__callout-list li {
+  list-style: none;
+}
+.inst-report-detail__accordion-body .inst-article__callout-list li::marker {
+  content: none;
+  display: none;
+}
+
 .inst-report-detail__period {
   display: flex;
   align-items: center;

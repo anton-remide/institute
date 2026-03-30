@@ -15,7 +15,7 @@ export default function Breadcrumb({ crumbs }: Props) {
     <nav className="st-breadcrumb" aria-label="Breadcrumb">
       {crumbs.map((crumb, i) => (
         <span key={i}>
-          {i > 0 && <ChevronRight size={14} aria-hidden="true" style={{ margin: '0 6px', opacity: 0.4, verticalAlign: 'middle' }} />}
+          {i > 0 && <ChevronRight size={14} aria-hidden="true" style={{ margin: '0 var(--space-xs)', opacity: 0.4, verticalAlign: 'middle' }} />}
           {crumb.to ? (
             <Link to={crumb.to}>{crumb.label}</Link>
           ) : (

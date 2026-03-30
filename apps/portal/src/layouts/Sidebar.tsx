@@ -21,6 +21,7 @@ const NAV_GROUPS: NavGroup[] = [
     items: [
       { to: '/data/entities', label: 'Entities' },
       { to: '/data/jurisdictions', label: 'Jurisdictions' },
+      { to: '/data/reports', label: 'Reports' },
       { to: '/data/map', label: 'World Map' },
     ],
   },
@@ -35,6 +36,14 @@ const NAV_GROUPS: NavGroup[] = [
       { to: '/remide/stakeholders', label: 'Stakeholders' },
       { to: '/remide/faq', label: 'FAQ' },
       { to: '/remide/contact', label: 'Contact' },
+    ],
+  },
+  {
+    label: 'DESIGN SYSTEM',
+    items: [
+      { to: '/ui/foundations', label: 'Foundations' },
+      { to: '/ui/atoms', label: 'Components' },
+      { to: '/ui/antons-ui', label: "Anton's UI" },
     ],
   },
 ];

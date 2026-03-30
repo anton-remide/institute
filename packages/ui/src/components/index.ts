@@ -13,6 +13,7 @@ export { default as ColumnHeaderFilter } from './ColumnHeaderFilter';
 export { default as ContentCard } from './ContentCard';
 export { default as ContentCardGrid } from './ContentCardGrid';
 export { default as DataTable } from './DataTable';
+export type { Column } from './DataTable';
 export { default as Diagram } from './Diagram';
 export { default as Divider } from './Divider';
 export { default as FilterChipGroup } from './FilterChipGroup';

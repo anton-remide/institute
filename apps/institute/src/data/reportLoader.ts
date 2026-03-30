@@ -21,14 +21,68 @@ interface ReportRow {
   title: string;
   summary: string;
   body: string;
-  highlights: string[];
+  highlights: unknown;
   period_start: string;
   period_end: string;
-  sources: Source[];
-  tags: string[];
+  sources: unknown;
+  tags: unknown;
   published_at: string | null;
   status: string;
   metadata: Record<string, unknown>;
+}
+
+/** Supabase jsonb sometimes arrives as a JSON string, or as objects/null entries — coerce to clean strings. */
+function normalizeStringList(raw: unknown): string[] {
+  let arr: unknown[] = [];
+  if (raw == null) {
+    arr = [];
+  } else if (typeof raw === 'string') {
+    const t = raw.trim();
+    if (!t) arr = [];
+    else {
+      try {
+        const p = JSON.parse(t) as unknown;
+        arr = Array.isArray(p) ? p : [p];
+      } catch {
+        arr = [t];
+      }
+    }
+  } else if (Array.isArray(raw)) {
+    arr = raw;
+  } else {
+    arr = [];
+  }
+
+  const out: string[] = [];
+  for (const item of arr) {
+    if (item == null) continue;
+    if (typeof item === 'string') {
+      const s = item.trim();
+      if (s) out.push(s);
+      continue;
+    }
+    if (typeof item === 'object' && item !== null && 'text' in item) {
+      const s = String((item as { text: unknown }).text).trim();
+      if (s) out.push(s);
+      continue;
+    }
+    const s = String(item).trim();
+    if (s && s !== '[object Object]') out.push(s);
+  }
+  return out;
+}
+
+function normalizeSources(raw: unknown): Source[] {
+  if (!Array.isArray(raw)) return [];
+  const out: Source[] = [];
+  for (const item of raw) {
+    if (!item || typeof item !== 'object') continue;
+    const o = item as Record<string, unknown>;
+    const name = typeof o.name === 'string' ? o.name.trim() : '';
+    const url = typeof o.url === 'string' ? o.url.trim() : '';
+    if (name && url) out.push({ name, url });
+  }
+  return out;
 }
 
 function mapReport(row: ReportRow): CountryReport {
@@ -38,12 +92,12 @@ function mapReport(row: ReportRow): CountryReport {
     slug: row.slug,
     title: row.title,
     summary: row.summary,
-    body: row.body,
-    highlights: Array.isArray(row.highlights) ? row.highlights : [],
+    body: typeof row.body === 'string' ? row.body : String(row.body ?? ''),
+    highlights: normalizeStringList(row.highlights),
     periodStart: row.period_start,
     periodEnd: row.period_end,
-    sources: Array.isArray(row.sources) ? row.sources : [],
-    tags: row.tags ?? [],
+    sources: normalizeSources(row.sources),
+    tags: normalizeStringList(row.tags),
     publishedAt: row.published_at ?? '',
     status: row.status as CountryReport['status'],
     metadata: row.metadata ?? {},
@@ -78,18 +132,42 @@ export async function getReportsByJurisdiction(
   return result;
 }
 
-export async function getReportBySlug(slug: string): Promise<CountryReport | null> {
+export async function getReportBySlug(
+  slug: string,
+  jurisdictionCode?: string,
+): Promise<CountryReport | null> {
   if (!supabase) return null;
+  const client = supabase;
 
-  const { data, error } = await supabase
-    .from('country_reports')
-    .select('*')
-    .eq('slug', slug)
-    .eq('status', 'published')
-    .single();
+  const s = slug.trim();
+  if (!s) return null;
 
-  if (error || !data) return null;
-  return mapReport(data as ReportRow);
+  const base = () =>
+    client.from('country_reports').select('*').eq('slug', s).eq('status', 'published');
+
+  const jc = jurisdictionCode?.trim();
+  if (jc) {
+    const { data, error } = await base().eq('jurisdiction_code', jc.toUpperCase()).maybeSingle();
+    if (error) {
+      console.error('[country_reports] getReportBySlug:', error.message, error.code ?? '');
+      return null;
+    }
+    if (data) return mapReport(data as ReportRow);
+
+    const { data: lo, error: errLo } = await base().ilike('jurisdiction_code', jc).maybeSingle();
+    if (errLo) {
+      console.error('[country_reports] getReportBySlug ilike:', errLo.message, errLo.code ?? '');
+      return null;
+    }
+    if (lo) return mapReport(lo as ReportRow);
+  }
+
+  const { data: anyJ, error: errAny } = await base().maybeSingle();
+  if (errAny) {
+    console.error('[country_reports] getReportBySlug:', errAny.message, errAny.code ?? '');
+    return null;
+  }
+  return anyJ ? mapReport(anyJ as ReportRow) : null;
 }
 
 export async function getLatestReports(limit = 10): Promise<CountryReport[]> {

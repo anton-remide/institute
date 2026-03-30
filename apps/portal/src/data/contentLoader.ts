@@ -9,6 +9,7 @@ import type {
   Source,
   BRAND_AUTHOR,
 } from '../types/content';
+import { SEED_CONTENT, SEED_LIBRARY } from './seedData';
 
 const CACHE_TTL = 5 * 60_000;
 const cache = new Map<string, { data: unknown; ts: number }>();
@@ -147,7 +148,10 @@ export async function getPublishedContent(kind?: ContentKind): Promise<Institute
   const cached = getCached<InstituteContent[]>(cacheKey);
   if (cached) return cached;
 
-  if (!supabase) return [];
+  if (!supabase) {
+    const fallback = kind ? SEED_CONTENT.filter((c) => c.kind === kind) : SEED_CONTENT;
+    return fallback;
+  }
 
   let query = supabase
     .from('institute_content')
@@ -160,10 +164,15 @@ export async function getPublishedContent(kind?: ContentKind): Promise<Institute
   const { data, error } = await query;
   if (error) {
     console.error(`Failed to load content: ${error.message}`);
-    return [];
+    const fallback = kind ? SEED_CONTENT.filter((c) => c.kind === kind) : SEED_CONTENT;
+    return fallback;
   }
 
   const result = (data as ContentRow[]).map(mapContent);
+  if (result.length === 0) {
+    const fallback = kind ? SEED_CONTENT.filter((c) => c.kind === kind) : SEED_CONTENT;
+    return fallback;
+  }
   setCache(cacheKey, result);
   return result;
 }
@@ -183,7 +192,7 @@ export async function getContentBySlug(slug: string): Promise<InstituteContent |
 }
 
 export async function getFeaturedContent(): Promise<InstituteContent | null> {
-  if (!supabase) return null;
+  if (!supabase) return SEED_CONTENT.find((c) => c.featured) ?? null;
 
   const { data, error } = await supabase
     .from('institute_content')
@@ -194,7 +203,7 @@ export async function getFeaturedContent(): Promise<InstituteContent | null> {
     .limit(1)
     .single();
 
-  if (error || !data) return null;
+  if (error || !data) return SEED_CONTENT.find((c) => c.featured) ?? null;
   return mapContent(data as ContentRow);
 }
 
@@ -273,15 +282,16 @@ export async function getLibraryItems(): Promise<LibraryItem[]> {
   const cached = getCached<LibraryItem[]>('library');
   if (cached) return cached;
 
-  if (!supabase) return [];
+  if (!supabase) return SEED_LIBRARY;
 
   const { data, error } = await supabase
     .from('library_items')
     .select('*')
     .order('published_at', { ascending: false });
 
-  if (error) return [];
+  if (error) return SEED_LIBRARY;
   const result = (data as LibraryRow[]).map(mapLibraryItem);
+  if (result.length === 0) return SEED_LIBRARY;
   setCache('library', result);
   return result;
 }

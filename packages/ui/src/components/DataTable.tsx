@@ -109,7 +109,7 @@ export default function DataTable<T extends Record<string, unknown>>({
   };
 
   return (
-    <div className="st-card" style={{ padding: 0, overflow: 'hidden', borderRadius: 10 }}>
+    <div className="st-card" style={{ padding: 0, overflow: 'hidden', borderRadius: 'var(--radius-md)' }}>
       {/* Header bar */}
       <div className="st-table-toolbar">
         {toolbarPrefix && (
@@ -233,7 +233,7 @@ export default function DataTable<T extends Record<string, unknown>>({
               ))
             ) : data.length === 0 ? (
               <tr>
-                <td colSpan={columns.length} style={{ textAlign: 'center', padding: 32, color: 'var(--color-text-secondary)' }}>
+                <td colSpan={columns.length} style={{ textAlign: 'center', padding: 'var(--space-xl)', color: 'var(--color-text-secondary)' }}>
                   No results found
                 </td>
               </tr>

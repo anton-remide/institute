@@ -243,7 +243,7 @@ export default function ColumnHeaderFilter({
                 </label>
               ))}
               {filteredValues.length === 0 && (
-                <div style={{ padding: '12px 0', textAlign: 'center', color: 'var(--color-text-secondary)', fontSize: 'var(--type-caption)' }}>
+                <div style={{ padding: 'var(--space-sm) 0', textAlign: 'center', color: 'var(--color-text-secondary)', fontSize: 'var(--type-caption)' }}>
                   No matches
                 </div>
               )}

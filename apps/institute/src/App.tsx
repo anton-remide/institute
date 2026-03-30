@@ -77,19 +77,17 @@ export default function App() {
           </Route>
           <Route path="archive" element={<Suspense fallback={<PageLoader />}><ArchivePage /></Suspense>} />
 
-          {/* DATA — Tracker */}
-          <Route path="data">
-            <Route index element={<Suspense fallback={<PageLoader />}><DataHub /></Suspense>} />
-            <Route path="entities" element={<Suspense fallback={<PageLoader />}><EntitiesPage /></Suspense>} />
-            <Route path="entities/:id" element={<Suspense fallback={<PageLoader />}><EntityDetailPage /></Suspense>} />
-            <Route path="jurisdictions" element={<Suspense fallback={<PageLoader />}><JurisdictionsPage /></Suspense>} />
-            <Route path="jurisdictions/:code" element={<Suspense fallback={<PageLoader />}><JurisdictionDetailPage /></Suspense>} />
-            <Route path="jurisdictions/:code/reports/:slug" element={<Suspense fallback={<PageLoader />}><CountryReportPage /></Suspense>} />
-            <Route path="stablecoins/:id" element={<Suspense fallback={<PageLoader />}><StablecoinDetailPage /></Suspense>} />
-            <Route path="cbdcs/:id" element={<Suspense fallback={<PageLoader />}><CbdcDetailPage /></Suspense>} />
-            <Route path="issuers/:slug" element={<Suspense fallback={<PageLoader />}><IssuerDetailPage /></Suspense>} />
-            <Route path="map" element={<Suspense fallback={<PageLoader />}><MapPage /></Suspense>} />
-          </Route>
+          {/* DATA — flat paths under /data/... (nested Outlet under path="data" is unreliable in RR v7) */}
+          <Route path="data" element={<Suspense fallback={<PageLoader />}><DataHub /></Suspense>} />
+          <Route path="data/entities" element={<Suspense fallback={<PageLoader />}><EntitiesPage /></Suspense>} />
+          <Route path="data/entities/:id" element={<Suspense fallback={<PageLoader />}><EntityDetailPage /></Suspense>} />
+          <Route path="data/jurisdictions" element={<Suspense fallback={<PageLoader />}><JurisdictionsPage /></Suspense>} />
+          <Route path="data/jurisdictions/:code" element={<Suspense fallback={<PageLoader />}><JurisdictionDetailPage /></Suspense>} />
+          <Route path="data/jurisdictions/:code/reports/:slug" element={<Suspense fallback={<PageLoader />}><CountryReportPage /></Suspense>} />
+          <Route path="data/stablecoins/:id" element={<Suspense fallback={<PageLoader />}><StablecoinDetailPage /></Suspense>} />
+          <Route path="data/cbdcs/:id" element={<Suspense fallback={<PageLoader />}><CbdcDetailPage /></Suspense>} />
+          <Route path="data/issuers/:slug" element={<Suspense fallback={<PageLoader />}><IssuerDetailPage /></Suspense>} />
+          <Route path="data/map" element={<Suspense fallback={<PageLoader />}><MapPage /></Suspense>} />
 
           {/* REMIDE — Product */}
           <Route path="remide">

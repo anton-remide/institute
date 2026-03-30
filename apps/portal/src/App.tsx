@@ -24,6 +24,7 @@ const StablecoinDetailPage = lazy(() => import('./pages/data/StablecoinDetailPag
 const CbdcDetailPage = lazy(() => import('./pages/data/CbdcDetailPage'));
 const IssuerDetailPage = lazy(() => import('./pages/data/IssuerDetailPage'));
 const MapPage = lazy(() => import('./pages/data/MapPage'));
+const ReportsCatalog = lazy(() => import('./pages/data/ReportsCatalog'));
 const CountryReportPage = lazy(() => import('./pages/data/CountryReportPage'));
 
 // REMIDE
@@ -42,13 +43,22 @@ const LoginPage = lazy(() => import('./pages/auth/LoginPage'));
 const SignupPage = lazy(() => import('./pages/auth/SignupPage'));
 const AuthCallbackPage = lazy(() => import('./pages/auth/AuthCallbackPage'));
 
+// UI — Design System
+const DesignSystemLayout = lazy(() => import('./pages/ui/DesignSystemLayout'));
+const FoundationsPage = lazy(() => import('./pages/ui/FoundationsPage'));
+const AtomsIndex = lazy(() => import('./pages/ui/AtomsIndex'));
+const AtomPage = lazy(() => import('./pages/ui/AtomPage'));
+const AntonsUiPage = lazy(() => import('./pages/ui/AntonsUiPage'));
+const CompositionPage = lazy(() => import('./pages/ui/CompositionPage'));
+const TemplatesPage = lazy(() => import('./pages/ui/TemplatesPage'));
+
 // Other
 const SearchPage = lazy(() => import('./pages/SearchPage'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 
 function PageLoader() {
   return (
-    <div style={{ padding: 'var(--space-2xl)', textAlign: 'center' }}>
+    <div style={{ padding: 'var(--space-12)', textAlign: 'center' }}>
       <div className="st-spinner" />
     </div>
   );
@@ -63,6 +73,17 @@ export default function App() {
     <ThemeProvider>
       <BrowserRouter>
         <Routes>
+          {/* Design System — outside portal layout (own shell) */}
+          <Route path="/ui" element={<S><DesignSystemLayout /></S>}>
+            <Route index element={<Navigate to="/ui/foundations" replace />} />
+            <Route path="foundations" element={<S><FoundationsPage /></S>} />
+            <Route path="atoms" element={<S><AtomsIndex /></S>} />
+            <Route path="atoms/:componentId" element={<S><AtomPage /></S>} />
+            <Route path="antons-ui" element={<S><AntonsUiPage /></S>} />
+            <Route path="composition" element={<S><CompositionPage /></S>} />
+            <Route path="templates" element={<S><TemplatesPage /></S>} />
+          </Route>
+
           <Route element={<PortalLayout />}>
             <Route index element={<S><HomePage /></S>} />
 
@@ -85,19 +106,18 @@ export default function App() {
             </Route>
             <Route path="archive" element={<S><ArchivePage /></S>} />
 
-            {/* DATA — Tracker */}
-            <Route path="data">
-              <Route index element={<S><DataHub /></S>} />
-              <Route path="entities" element={<S><EntitiesPage /></S>} />
-              <Route path="entities/:id" element={<S><EntityDetailPage /></S>} />
-              <Route path="jurisdictions" element={<S><JurisdictionsPage /></S>} />
-              <Route path="jurisdictions/:code" element={<S><JurisdictionDetailPage /></S>} />
-              <Route path="jurisdictions/:code/reports/:slug" element={<S><CountryReportPage /></S>} />
-              <Route path="stablecoins/:id" element={<S><StablecoinDetailPage /></S>} />
-              <Route path="cbdcs/:id" element={<S><CbdcDetailPage /></S>} />
-              <Route path="issuers/:slug" element={<S><IssuerDetailPage /></S>} />
-              <Route path="map" element={<S><MapPage /></S>} />
-            </Route>
+            {/* DATA — flat /data/... paths (avoids nested Outlet issues in RR v7) */}
+            <Route path="data" element={<S><DataHub /></S>} />
+            <Route path="data/entities" element={<S><EntitiesPage /></S>} />
+            <Route path="data/entities/:id" element={<S><EntityDetailPage /></S>} />
+            <Route path="data/jurisdictions" element={<S><JurisdictionsPage /></S>} />
+            <Route path="data/jurisdictions/:code" element={<S><JurisdictionDetailPage /></S>} />
+            <Route path="data/reports" element={<S><ReportsCatalog /></S>} />
+            <Route path="data/jurisdictions/:code/reports/:slug" element={<S><CountryReportPage /></S>} />
+            <Route path="data/stablecoins/:id" element={<S><StablecoinDetailPage /></S>} />
+            <Route path="data/cbdcs/:id" element={<S><CbdcDetailPage /></S>} />
+            <Route path="data/issuers/:slug" element={<S><IssuerDetailPage /></S>} />
+            <Route path="data/map" element={<S><MapPage /></S>} />
 
             {/* REMIDE — Product */}
             <Route path="remide">

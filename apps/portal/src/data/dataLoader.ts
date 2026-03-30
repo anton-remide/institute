@@ -1,4 +1,5 @@
 import { supabase } from '../lib/supabase';
+import { SEED_STATS } from './seedData';
 
 const CACHE_TTL = 5 * 60_000;
 const cache = new Map<string, { data: unknown; ts: number }>();
@@ -171,7 +172,7 @@ export async function getEntitiesByCountry(code: string): Promise<Entity[]> {
 export async function getEntityStats(): Promise<EntityStats> {
   const cached = getCached<EntityStats>('entityStats');
   if (cached) return cached;
-  if (!supabase) return { total: 0, crypto: 0, jurisdictionCount: 0 };
+  if (!supabase) return SEED_STATS;
 
   const { count: total } = await supabase
     .from('entities')

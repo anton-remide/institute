@@ -10,6 +10,7 @@ const ROUTE_LABELS: Record<string, string> = {
   data: 'Data',
   entities: 'Entities',
   jurisdictions: 'Jurisdictions',
+  reports: 'Reports',
   stablecoins: 'Stablecoins',
   cbdcs: 'CBDCs',
   issuers: 'Issuers',
@@ -28,10 +29,15 @@ const ROUTE_LABELS: Record<string, string> = {
   signup: 'Sign Up',
 };
 
+/** Country report pages use in-page doc navigation only (avoids duplicating trail + period + title). */
+const JURISDICTION_REPORT_PATH = /^\/data\/jurisdictions\/[^/]+\/reports\/[^/]+$/i;
+
 export default function Breadcrumbs() {
   const { pathname } = useLocation();
 
   if (pathname === '/') return null;
+
+  if (JURISDICTION_REPORT_PATH.test(pathname)) return null;
 
   const segments = pathname.split('/').filter(Boolean);
   const crumbs = [
