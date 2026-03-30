@@ -1,0 +1,42 @@
+/*
+ * Institute Extension Tokens
+ *
+ * Rules:
+ * 1. Follow Sasha's naming: --{category}-{descriptor}
+ * 2. Reference base tokens where possible: var(--color-*)
+ * 3. Mark raw values with [REVIEW] for Sasha's approval
+ * 4. When Sasha adopts a token → he copies to remide-ui, we delete from here
+ * 5. Live preview: /ui-for-review (dev only)
+ */
+@layer inst.tokens {
+  :root {
+    /* ── Layout (Institute-specific) ── */
+    --content-max-width: 1200px;
+    --article-column-width: 720px;
+    --sidebar-width: 240px;
+    --sidebar-width-collapsed: 64px;               /* [REVIEW] */
+    --header-height: 56px;
+    --inst-header-z: 50;
+    --inst-sidebar-z: 200;
+    --inst-overlay-z: 190;
+
+    /* ── Table density ── */
+    --table-row-height: 44px;                      /* [REVIEW] */
+    --table-row-compact: 32px;                     /* [REVIEW] */
+
+    /* ── Status semantics (mapped to base palette) ── */
+    --status-licensed: var(--color-success);        /* [REVIEW] */
+    --status-pending: var(--color-warning);         /* [REVIEW] */
+    --status-revoked: var(--color-danger);          /* [REVIEW] */
+    --status-unknown: var(--color-neutral);         /* [REVIEW] */
+
+    /* ── Compatibility aliases ── */
+    --white: var(--color-surface);
+    --black: var(--color-primary);
+    --text: var(--color-text-main);
+    --text-muted: var(--color-text-secondary);
+    --border: var(--color-border);
+    --accent: var(--color-accent);
+    --bg-light: #fdfdfc;
+  }
+}

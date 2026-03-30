@@ -1,0 +1,7 @@
+/* CSS Layer cascade — order matters: last declared layer wins on equal specificity.
+   remide.tokens    → base design system tokens (Sasha's @remide/ui)
+   remide.components → base component styles (st-* classes)
+   inst.tokens      → institute extension tokens ([REVIEW] = pending Sasha approval)
+   inst.components  → institute component overrides
+   inst.pages       → page-specific styles, reset, typography */
+@layer remide.tokens, remide.components, inst.tokens, inst.components, inst.pages;

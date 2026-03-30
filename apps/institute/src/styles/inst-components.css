@@ -1,0 +1,5 @@
+@layer inst.components {
+  /* Institute-specific component overrides go here.
+     These sit above remide.components in the cascade,
+     so they can override st-* styles when needed. */
+}

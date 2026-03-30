@@ -45,6 +45,11 @@ const AuthCallbackPage = lazy(() => import('./pages/auth/AuthCallbackPage'));
 const SearchPage = lazy(() => import('./pages/SearchPage'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 
+// Dev-only — token review page (tree-shaken from production build)
+const UIReviewPage = import.meta.env.DEV
+  ? lazy(() => import('./pages/ui-review/UIReviewPage'))
+  : null;
+
 function PageLoader() {
   return <div className="st-page-loader">Loading...</div>;
 }
@@ -109,6 +114,13 @@ export default function App() {
 
           {/* Search */}
           <Route path="search" element={<Suspense fallback={<PageLoader />}><SearchPage /></Suspense>} />
+
+          {/* Dev-only: token review page for Sasha / Alex */}
+          {import.meta.env.DEV && UIReviewPage && (
+            <Route path="ui-for-review" element={
+              <Suspense fallback={<PageLoader />}><UIReviewPage /></Suspense>
+            } />
+          )}
 
           {/* Redirects from legacy tracker URLs */}
           <Route path="entities" element={<Navigate to="/data/entities" replace />} />

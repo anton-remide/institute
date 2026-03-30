@@ -8,6 +8,7 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "lint": "eslint .",
+    "validate:tokens": "node scripts/validate-tokens.mjs",
     "test:tokens": "node scripts/audit-tokens.mjs",
     "test:coverage": "node scripts/test-token-coverage.mjs",
     "test:ds": "node scripts/audit-tokens.mjs && echo '' && node scripts/test-token-coverage.mjs"

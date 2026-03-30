@@ -1,127 +1,116 @@
 /* Institute — main stylesheet
-   Tokens sourced from Sasha's design system (remide/src/styles/app.css)
-   Shared token names ensure visual consistency with tracker app */
+   Base tokens: @layer remide.tokens (stand-in until @remide/ui is linked)
+   Extension tokens: see inst-tokens.css (@layer inst.tokens)
+   Page styles: @layer inst.pages (below) */
 
-/* 1. Tokens — synced from @remide/ui (remide/src/styles/app.css :root) */
-:root {
-  /* ── Fonts (shared) ── */
-  --font1: 'DM Sans', sans-serif;
-  --font2: 'Doto', sans-serif;
+/* 1. Base tokens — synced from Sasha's design system (@remide/ui).
+   When @remide/ui is properly installed, these move to the package import
+   and this block gets deleted. */
+@layer remide.tokens {
+  :root {
+    /* ── Fonts ── */
+    --font1: 'DM Sans', sans-serif;
+    --font2: 'Doto', sans-serif;
 
-  /* ── Core Surface & Text (Beige / Light) ── */
-  --color-primary: #21201C;
-  --color-bg: #F6F2EE;
-  --color-surface: #FFFFFF;
-  --color-surface-raised: #FFFFFF;
-  --color-text-main: #21201C;
-  --color-text-secondary: #63635E;
-  --color-border: rgba(33, 32, 28, 0.08);
-  --color-border-strong: rgba(33, 32, 28, 0.15);
+    /* ── Core Surface & Text (Beige / Light) ── */
+    --color-primary: #21201C;
+    --color-bg: #F6F2EE;
+    --color-surface: #FFFFFF;
+    --color-surface-raised: #FFFFFF;
+    --color-text-main: #21201C;
+    --color-text-secondary: #63635E;
+    --color-border: rgba(33, 32, 28, 0.08);
+    --color-border-strong: rgba(33, 32, 28, 0.15);
 
-  /* ── Accent ── */
-  --color-accent: #FF5F0F;
-  --color-accent-hover: #E95A12;
-  --color-accent-subtle: rgba(255, 95, 15, 0.08);
+    /* ── Accent ── */
+    --color-accent: #FF5F0F;
+    --color-accent-hover: #E95A12;
+    --color-accent-subtle: rgba(255, 95, 15, 0.08);
 
-  /* ── Semantic ── */
-  --color-success: #2B7A4B;
-  --color-success-subtle: #F0FDF4;
-  --color-warning: #92610B;
-  --color-warning-subtle: #FFFBEB;
-  --color-danger: #B91C1C;
-  --color-danger-subtle: #FEF2F2;
-  --color-info: #4338CA;
-  --color-info-subtle: #EEF2FF;
-  --color-neutral: #63635E;
-  --color-neutral-subtle: #F1F5F9;
+    /* ── Semantic ── */
+    --color-success: #2B7A4B;
+    --color-success-subtle: #F0FDF4;
+    --color-warning: #92610B;
+    --color-warning-subtle: #FFFBEB;
+    --color-danger: #B91C1C;
+    --color-danger-subtle: #FEF2F2;
+    --color-info: #4338CA;
+    --color-info-subtle: #EEF2FF;
+    --color-neutral: #63635E;
+    --color-neutral-subtle: #F1F5F9;
 
-  /* ── Type Scale (from DS) ── */
-  --type-display: clamp(36px, 5vw, 56px);
-  --type-heading-1: clamp(26px, 3.5vw, 36px);
-  --type-heading-2: 22px;
-  --type-heading-3: 18px;
-  --type-body-lg: 16px;
-  --type-body: 14px;
-  --type-body-sm: 13px;
-  --type-caption: 12px;
-  --type-micro: 11px;
-  --type-nano: 10px;
+    /* ── Type Scale ── */
+    --type-display: clamp(36px, 5vw, 56px);
+    --type-heading-1: clamp(26px, 3.5vw, 36px);
+    --type-heading-2: 22px;
+    --type-heading-3: 18px;
+    --type-body-lg: 16px;
+    --type-body: 14px;
+    --type-body-sm: 13px;
+    --type-caption: 12px;
+    --type-micro: 11px;
+    --type-nano: 10px;
 
-  /* ── Spacing (4px grid, shared) ── */
-  --space-0: 0;
-  --space-0-5: 2px;
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 20px;
-  --space-6: 24px;
-  --space-8: 32px;
-  --space-10: 40px;
-  --space-12: 48px;
-  --space-16: 64px;
-  --space-24: 96px;
+    /* ── Spacing (4px grid) ── */
+    --space-0: 0;
+    --space-0-5: 2px;
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-10: 40px;
+    --space-12: 48px;
+    --space-16: 64px;
+    --space-24: 96px;
 
-  /* ── Radius (shared) ── */
-  --radius-0: 0;
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 16px;
-  --radius-pill: 9999px;
+    /* ── Radius ── */
+    --radius-0: 0;
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 16px;
+    --radius-pill: 9999px;
 
-  /* ── Shadows (shared — Beige light mode) ── */
-  --shadow-none: none;
-  --shadow-sm: 0 1px 2px rgba(33, 32, 28, 0.05), 0 1px 3px rgba(33, 32, 28, 0.07);
-  --shadow-md: 0 4px 12px rgba(33, 32, 28, 0.06), 0 1px 3px rgba(33, 32, 28, 0.04);
-  --shadow-lg: 0 8px 24px rgba(33, 32, 28, 0.10), 0 2px 6px rgba(33, 32, 28, 0.06);
-  --shadow-focus: 0 0 0 3px rgba(255, 95, 15, 0.25);
-  --shadow-soft: 0 12px 12px 0 rgba(0, 0, 0, 0.09),
-    0 17.2px 17.2px -8.6px rgba(0, 0, 0, 0.03),
-    0 8.6px 8.6px -4.3px rgba(0, 0, 0, 0.03),
-    0 4.3px 4.3px -2.15px rgba(0, 0, 0, 0.03),
-    0 1.075px 1.075px -0.538px rgba(0, 0, 0, 0.03),
-    0 -2.15px 2.15px 0 #FFF inset,
-    0 2.15px 2.15px 0 #FFF inset;
+    /* ── Shadows (Beige light mode) ── */
+    --shadow-none: none;
+    --shadow-sm: 0 1px 2px rgba(33, 32, 28, 0.05), 0 1px 3px rgba(33, 32, 28, 0.07);
+    --shadow-md: 0 4px 12px rgba(33, 32, 28, 0.06), 0 1px 3px rgba(33, 32, 28, 0.04);
+    --shadow-lg: 0 8px 24px rgba(33, 32, 28, 0.10), 0 2px 6px rgba(33, 32, 28, 0.06);
+    --shadow-focus: 0 0 0 3px rgba(255, 95, 15, 0.25);
+    --shadow-soft: 0 12px 12px 0 rgba(0, 0, 0, 0.09),
+      0 17.2px 17.2px -8.6px rgba(0, 0, 0, 0.03),
+      0 8.6px 8.6px -4.3px rgba(0, 0, 0, 0.03),
+      0 4.3px 4.3px -2.15px rgba(0, 0, 0, 0.03),
+      0 1.075px 1.075px -0.538px rgba(0, 0, 0, 0.03),
+      0 -2.15px 2.15px 0 #FFF inset,
+      0 2.15px 2.15px 0 #FFF inset;
 
-  /* ── Button shadows (mirrors st-btn hover/active from DS) ── */
-  --shadow-btn: 0 1px 2px rgba(0, 0, 0, 0.06), 0 0 0 1px rgba(0, 0, 0, 0.04);
-  --shadow-btn-hover: 0 24px 24px 0 var(--color-border),
-    0 8px 8px -4px rgba(0, 0, 0, 0.05),
-    0 0 0 1px rgba(0, 0, 0, 0.05),
-    0 -1.5px 1.5px 0 rgba(255, 255, 255, 0.16) inset;
-  --shadow-btn-active: 0 16px 16px 0 rgba(0, 0, 0, 0.05),
-    0 0 0 1px rgba(0, 0, 0, 0.05),
-    0 -1.5px 1.5px 0 rgba(255, 255, 255, 0.16) inset,
-    0 1.5px 1.5px 0 rgba(255, 255, 255, 0.16) inset;
-  --shadow-btn-secondary: 0 1px 2px rgba(0, 0, 0, 0.04);
+    /* ── Button shadows (mirrors st-btn hover/active) ── */
+    --shadow-btn: 0 1px 2px rgba(0, 0, 0, 0.06), 0 0 0 1px rgba(0, 0, 0, 0.04);
+    --shadow-btn-hover: 0 24px 24px 0 var(--color-border),
+      0 8px 8px -4px rgba(0, 0, 0, 0.05),
+      0 0 0 1px rgba(0, 0, 0, 0.05),
+      0 -1.5px 1.5px 0 rgba(255, 255, 255, 0.16) inset;
+    --shadow-btn-active: 0 16px 16px 0 rgba(0, 0, 0, 0.05),
+      0 0 0 1px rgba(0, 0, 0, 0.05),
+      0 -1.5px 1.5px 0 rgba(255, 255, 255, 0.16) inset,
+      0 1.5px 1.5px 0 rgba(255, 255, 255, 0.16) inset;
+    --shadow-btn-secondary: 0 1px 2px rgba(0, 0, 0, 0.04);
 
-  /* ── Icon sizes (shared) ── */
-  --icon-xs: 12px;
-  --icon-sm: 14px;
-  --icon-md: 16px;
-  --icon-lg: 20px;
-
-  /* ── Compatibility aliases (shared) ── */
-  --white: var(--color-surface);
-  --black: var(--color-primary);
-  --text: var(--color-text-main);
-  --text-muted: var(--color-text-secondary);
-  --border: var(--color-border);
-  --accent: var(--color-accent);
-  /* DataTable / st-table (from @remide/ui components.css) */
-  --bg-light: #fdfdfc;
-
-  /* ── Layout (Institute-specific) ── */
-  --content-max-width: 1200px;
-  --article-column-width: 720px;
-  --sidebar-width: 240px;
-  --header-height: 56px;
-  --inst-header-z: 50;
-  --inst-sidebar-z: 200;
-  --inst-overlay-z: 190;
+    /* ── Icon sizes ── */
+    --icon-xs: 12px;
+    --icon-sm: 14px;
+    --icon-md: 16px;
+    --icon-lg: 20px;
+  }
 }
 
-/* 2. Reset & typography */
+/* 2. Page styles — reset, typography, layout, components, pages */
+@layer inst.pages {
+
+/* Reset & typography */
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 
@@ -3153,3 +3142,5 @@ a:hover { color: var(--color-accent-hover); }
     flex-direction: column;
   }
 }
+
+} /* end @layer inst.pages */
