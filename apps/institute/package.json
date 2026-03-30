@@ -13,7 +13,7 @@
     "test:ds": "node scripts/audit-tokens.mjs && echo '' && node scripts/test-token-coverage.mjs"
   },
   "dependencies": {
-    "@remide/ui": "workspace:*",
+    "@remide/ui": "file:../../../remide-ui",
     "@supabase/supabase-js": "^2.49.4",
     "github-slugger": "^2.0.0",
     "lucide-react": "^0.487.0",

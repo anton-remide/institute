@@ -6,7 +6,6 @@
     "build:institute": "pnpm --filter institute build",
     "dev:portal": "pnpm --filter @remide/portal dev",
     "build:portal": "pnpm --filter @remide/portal build",
-    "dev:ui": "pnpm --filter @remide/ui dev",
     "sync:ui": "bash scripts/sync-ui.sh"
   }
 }

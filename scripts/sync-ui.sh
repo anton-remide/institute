@@ -3,7 +3,7 @@ set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 SRC="$REPO_ROOT/remide/src"
-DST="$REPO_ROOT/packages/ui/src"
+DST="$REPO_ROOT/../remide-ui/src"
 
 echo "Syncing @remide/ui from remide/src..."
 

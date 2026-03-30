@@ -11,8 +11,8 @@ importers:
   apps/institute:
     dependencies:
       '@remide/ui':
-        specifier: workspace:*
-        version: link:../../packages/ui
+        specifier: file:../../../remide-ui
+        version: file:../remide-ui(lucide-react@0.487.0(react@19.2.4))(mermaid@11.13.0)(react-dom@19.2.4(react@19.2.4))(react-router-dom@7.13.1(react-dom@19.2.4(react@19.2.4))(react@19.2.4))(react@19.2.4)
       '@supabase/supabase-js':
         specifier: ^2.49.4
         version: 2.99.3
@@ -72,8 +72,8 @@ importers:
   apps/portal:
     dependencies:
       '@remide/ui':
-        specifier: workspace:*
-        version: link:../../packages/ui
+        specifier: file:../../../remide-ui
+        version: file:../remide-ui(lucide-react@0.475.0(react@19.2.4))(mermaid@11.13.0)(react-dom@19.2.4(react@19.2.4))(react-router-dom@7.13.1(react-dom@19.2.4(react@19.2.4))(react@19.2.4))(react@19.2.4)
       '@supabase/supabase-js':
         specifier: ^2.49.4
         version: 2.99.3
@@ -120,34 +120,6 @@ importers:
       vite:
         specifier: ^6.3.0
         version: 6.4.1(@types/node@25.5.0)
-
-  packages/ui:
-    dependencies:
-      lucide-react:
-        specifier: '>=0.400.0'
-        version: 0.487.0(react@19.2.4)
-      mermaid:
-        specifier: '>=11.0.0'
-        version: 11.13.0
-      react-router-dom:
-        specifier: ^7.0.0
-        version: 7.13.1(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
-    devDependencies:
-      '@types/react':
-        specifier: ^19.0.0
-        version: 19.2.14
-      '@types/react-dom':
-        specifier: ^19.0.0
-        version: 19.2.3(@types/react@19.2.14)
-      react:
-        specifier: ^19.0.0
-        version: 19.2.4
-      react-dom:
-        specifier: ^19.0.0
-        version: 19.2.4(react@19.2.4)
-      typescript:
-        specifier: ^5.7.0
-        version: 5.8.3
 
 packages:
 
@@ -627,6 +599,15 @@ packages:
 
   '@mermaid-js/parser@1.0.1':
     resolution: {integrity: sha512-opmV19kN1JsK0T6HhhokHpcVkqKpF+x2pPDKKM2ThHtZAB5F4PROopk0amuVYK5qMrIA4erzpNm8gmPNJgMDxQ==}
+
+  '@remide/ui@file:../remide-ui':
+    resolution: {directory: ../remide-ui, type: directory}
+    peerDependencies:
+      lucide-react: '>=0.400.0'
+      mermaid: '>=11.0.0'
+      react: ^19.0.0
+      react-dom: ^19.0.0
+      react-router-dom: ^7.0.0
 
   '@rolldown/pluginutils@1.0.0-beta.27':
     resolution: {integrity: sha512-+d0F4MKMCbeVUJwG96uQ4SgAznZNSq93I3V+9NHA4OpvqG8mRCpGdKmK8l/dl02h2CCDHwW2FqilnTyDcAnqjA==}
@@ -2263,6 +2244,22 @@ snapshots:
   '@mermaid-js/parser@1.0.1':
     dependencies:
       langium: 4.2.1
+
+  '@remide/ui@file:../remide-ui(lucide-react@0.475.0(react@19.2.4))(mermaid@11.13.0)(react-dom@19.2.4(react@19.2.4))(react-router-dom@7.13.1(react-dom@19.2.4(react@19.2.4))(react@19.2.4))(react@19.2.4)':
+    dependencies:
+      lucide-react: 0.475.0(react@19.2.4)
+      mermaid: 11.13.0
+      react: 19.2.4
+      react-dom: 19.2.4(react@19.2.4)
+      react-router-dom: 7.13.1(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
+
+  '@remide/ui@file:../remide-ui(lucide-react@0.487.0(react@19.2.4))(mermaid@11.13.0)(react-dom@19.2.4(react@19.2.4))(react-router-dom@7.13.1(react-dom@19.2.4(react@19.2.4))(react@19.2.4))(react@19.2.4)':
+    dependencies:
+      lucide-react: 0.487.0(react@19.2.4)
+      mermaid: 11.13.0
+      react: 19.2.4
+      react-dom: 19.2.4(react@19.2.4)
+      react-router-dom: 7.13.1(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
 
   '@rolldown/pluginutils@1.0.0-beta.27': {}
 

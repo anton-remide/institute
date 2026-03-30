@@ -7,7 +7,7 @@
 | Directory | Purpose |
 |-----------|---------|
 | `apps/institute` | Vite SPA — Institute portal (React Router v7, Supabase, Lucide) |
-| `packages/ui` | Shared design system (`@remide/ui`) — stub, being built out |
+| `@remide/ui` | Shared design system — repo [remide-ui](https://github.com/anton-remide/remide-ui) (sibling `../remide-ui`, `file:` in apps) |
 | `remide/` | Main RemiDe app (nested git repo) — parsers, workers, Supabase, CI |
 
 ## Core Principles
